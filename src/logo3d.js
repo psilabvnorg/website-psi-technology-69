@@ -24,11 +24,15 @@ const GRAD_P1 = new THREE.Vector2(0, 686);
 export const POSES = {
   // listed in page order; ry keeps increasing so the spin direction is constant
   hero: { x: 0.56, y: 0.0, rx: 0.08, ry: -0.45, rz: 0, s: 1.0, spread: 0, lift: 0, glow: 0.9, o: 1 },
-  products: { x: 0.52, y: 0.05, rx: -0.1, ry: 1.9, rz: 0, s: 1.6, spread: 1.0, lift: 0.5, glow: 0.3, o: 0.18 },
-  street: { x: -0.1, y: 0.0, rx: 0.25, ry: 3.6, rz: 0.15, s: 2.0, spread: 1.2, lift: 0.6, glow: 0.3, o: 0.28 },
-  network: { x: -0.46, y: 0.0, rx: -0.05, ry: 5.2, rz: 0, s: 1.2, spread: 0.6, lift: 0.3, glow: 0.5, o: 0.45 },
-  lines: { x: 0.0, y: 0.0, rx: 0.35, ry: 7.0, rz: -0.2, s: 2.3, spread: 1.4, lift: 0.8, glow: 0.35, o: 0.3 },
-  about: { x: -0.55, y: 0.0, rx: -0.15, ry: 8.8, rz: 0.1, s: 1.3, spread: 0.7, lift: 0.35, glow: 0.45, o: 0.3 },
+  vision: { x: 0.6, y: 0.05, rx: -0.12, ry: 0.7, rz: 0.05, s: 1.3, spread: 0.5, lift: 0.25, glow: 0.5, o: 0.32 },
+  market: { x: -0.55, y: 0.0, rx: 0.2, ry: 1.8, rz: -0.1, s: 1.5, spread: 0.9, lift: 0.45, glow: 0.35, o: 0.2 },
+  tech: { x: 0.55, y: 0.0, rx: -0.05, ry: 2.9, rz: 0, s: 1.4, spread: 1.3, lift: 0.7, glow: 0.45, o: 0.22 },
+  products: { x: 0.52, y: 0.05, rx: -0.1, ry: 4.0, rz: 0, s: 1.6, spread: 1.0, lift: 0.5, glow: 0.3, o: 0.18 },
+  street: { x: -0.1, y: 0.0, rx: 0.25, ry: 5.1, rz: 0.15, s: 2.0, spread: 1.2, lift: 0.6, glow: 0.3, o: 0.28 },
+  network: { x: -0.46, y: 0.0, rx: -0.05, ry: 6.2, rz: 0, s: 1.2, spread: 0.6, lift: 0.3, glow: 0.5, o: 0.45 },
+  lines: { x: 0.0, y: 0.0, rx: 0.35, ry: 7.3, rz: -0.2, s: 2.3, spread: 1.4, lift: 0.8, glow: 0.35, o: 0.3 },
+  model: { x: 0.5, y: 0.0, rx: 0.1, ry: 8.4, rz: 0.1, s: 1.5, spread: 0.9, lift: 0.4, glow: 0.4, o: 0.22 },
+  about: { x: -0.55, y: 0.0, rx: -0.15, ry: 9.5, rz: 0.1, s: 1.3, spread: 0.7, lift: 0.35, glow: 0.45, o: 0.3 },
   contact: { x: 0.0, y: 0.0, rx: 0, ry: Math.PI * 4, rz: 0, s: 1.75, spread: 0, lift: 0, glow: 1, o: 0.42 },
 };
 const KEYS = ['x', 'y', 'rx', 'ry', 'rz', 's', 'spread', 'lift', 'glow', 'o'];

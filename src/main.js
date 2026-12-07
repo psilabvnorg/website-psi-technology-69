@@ -1,6 +1,24 @@
 import './style.css';
 import Lenis from 'lenis';
-import { T, PRODUCTS, LINES, ADDRESSES, FOUNDERS, TESTIMONIALS } from './content.js';
+import {
+  T,
+  PRODUCTS,
+  LINES,
+  ADDRESSES,
+  FOUNDERS,
+  TESTIMONIALS,
+  STRATEGY,
+  MARKET_STATS,
+  PROBLEMS,
+  CASE_STUDY,
+  PROCESS,
+  COMPONENTS,
+  PROOF,
+  ROADMAP,
+  ENGINES,
+  ADVANTAGES,
+  ENGINEERS,
+} from './content.js';
 import { slideshowHTML, initSlideshows } from './slideshow.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -9,17 +27,17 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---------- language ----------
 const LS_KEY = 'psi-lang';
-let lang = 'vi';
+let lang = 'en';
 try {
   const saved = localStorage.getItem(LS_KEY);
-  // Vietnamese by default; only the visitor's own earlier choice overrides it.
+  // English by default; only the visitor's own earlier choice overrides it.
   if (saved === 'vi' || saved === 'en') lang = saved;
 } catch (e) {
-  /* storage blocked: default to VI */
+  /* storage blocked: default to EN */
 }
 let filter = 'all';
 
-const t = (k) => T[lang][k] ?? T.vi[k] ?? k;
+const t = (k) => T[lang][k] ?? T.en[k] ?? k;
 const L = (b) => (typeof b === 'string' ? b : b[lang]);
 const vnd = (n) => `${n.toLocaleString('vi-VN')} ₫`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -32,6 +50,7 @@ function applyLang() {
   $$('[data-i18n-aria]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
   $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   renderLocs();
+  renderDeck();
   renderLines();
   renderFilters();
   renderProducts();
@@ -143,8 +162,112 @@ function renderProducts() {
   observeReveals();
 }
 
+// ---------- pitch-deck sections ----------
+function renderDeck() {
+  $('#strategyGrid').innerHTML = STRATEGY.map(
+    (s, i) => `<article class="panel step" data-reveal style="--d:${i * 0.08}s">
+      <span class="step-n">${i + 1}</span>
+      <h4>${esc(L(s.k))}</h4>
+      <p>${esc(L(s.d))}</p>
+    </article>`
+  ).join('');
+
+  $('#marketStats').innerHTML = MARKET_STATS.map(
+    (s, i) => `<div class="stat" data-reveal style="--d:${i * 0.08}s">
+      <span class="stat-v">${esc(L(s.v))}</span>
+      <span class="stat-d">${esc(L(s.d))}</span>
+    </div>`
+  ).join('');
+
+  $('#problemGrid').innerHTML = PROBLEMS.map(
+    (p, i) => `<article class="panel" data-reveal style="--d:${(i % 2) * 0.08}s">
+      <h4>${esc(L(p.t))}</h4>
+      <p>${esc(L(p.d))}</p>
+    </article>`
+  ).join('');
+
+  $('#caseGrid').innerHTML = ['a', 'b']
+    .map((k, i) => {
+      const c = CASE_STUDY[k];
+      return `<article class="panel${k === 'b' ? ' panel-grad' : ''}" data-reveal style="--d:${i * 0.08}s">
+        <p class="c-k">${esc(L(c.k))}</p>
+        <h4>${esc(L(c.t))}</h4>
+        <ul class="dash">${c.items.map((x) => `<li>${esc(L(x))}</li>`).join('')}</ul>
+      </article>`;
+    })
+    .join('');
+
+  $('#processList').innerHTML = PROCESS.map(
+    (p, i) => `<li><span class="proc-n">${String(i + 1).padStart(2, '0')}</span><b>${esc(L(p.t))}</b><span>${esc(L(p.d))}</span></li>`
+  ).join('');
+
+  $('#compGrid').innerHTML = COMPONENTS.map(
+    (c, i) => `<article class="comp" data-reveal style="--d:${i * 0.08}s">
+      <span class="comp-n">${String(i + 1).padStart(2, '0')}</span>
+      <span class="badge ${c.status}">${esc(t(c.status === 'done' ? 'comp.done' : 'comp.dev'))}</span>
+      <h4>${esc(L(c.name))}</h4>
+      <p>${esc(L(c.d))}</p>
+      <div class="comp-price"><span>${esc(t('comp.price'))}</span><strong>${c.price}</strong></div>
+    </article>`
+  ).join('');
+
+  $('#proofStats').innerHTML = PROOF.map(
+    (p, i) => `<div class="stat" data-reveal style="--d:${i * 0.08}s">
+      <span class="stat-v">${esc(L(p.v))}</span>
+      <span class="stat-d">${esc(L(p.d))}</span>
+    </div>`
+  ).join('');
+
+  const head = `<div class="rm-row rm-head"><div class="rm-name">${esc(t('road.comp'))}</div>${ROADMAP.cols
+    .map((c) => `<div><b>${esc(L(c.t))}</b><small>${esc(L(c.s))}</small></div>`)
+    .join('')}</div>`;
+  const rows = ROADMAP.rows
+    .map(
+      (r) => `<div class="rm-row"><div class="rm-name">${esc(L(r.name))}</div>${r.cells
+        .map(
+          (c, j) => `<div class="rm-cell ${c.state}"><small class="rm-col">${esc(L(ROADMAP.cols[j].t))}</small><b>${esc(
+            L(c.t)
+          )}</b>${c.d ? `<span>${esc(L(c.d))}</span>` : ''}</div>`
+        )
+        .join('')}</div>`
+    )
+    .join('');
+  $('#roadmap').innerHTML = head + rows;
+
+  $('#engineGrid').innerHTML = ENGINES.map(
+    (e, i) => `<article class="panel${i ? ' panel-grad' : ''}" data-reveal style="--d:${i * 0.08}s">
+      <p class="c-k">${esc(L(e.k))}</p>
+      <h4>${esc(L(e.t))}</h4>
+      <p>${esc(L(e.d))}</p>
+      <div class="mini-stats">${e.stats
+        .map((s) => `<div><strong>${esc(s.v)}</strong><span>${esc(L(s.l))}</span></div>`)
+        .join('')}</div>
+    </article>`
+  ).join('');
+
+  $('#advGrid').innerHTML = ADVANTAGES.map(
+    (a, i) => `<article class="panel" data-reveal style="--d:${(i % 2) * 0.08}s">
+      <p class="c-k">${esc(L(a.k))}</p>
+      <h4>${esc(L(a.t))}</h4>
+      <p>${esc(L(a.d))}</p>
+    </article>`
+  ).join('');
+
+  observeReveals();
+}
+
 // ---------- founders & testimonials ----------
 function renderFounders() {
+  $('#engineerGrid').innerHTML = ENGINEERS.map(
+    (f, i) => `<article class="founder" data-reveal style="--d:${(i % 2) * 0.08}s">
+      <span class="f-mono" aria-hidden="true"><img src="brand/psi-bieu-tuong-gradient.svg" alt="" width="40" height="48" /></span>
+      <div>
+        <h4>${esc(f.name)}</h4>
+        <p class="f-role">${esc(L(f.role))}</p>
+        <p class="f-bio">${esc(L(f.bio))}</p>
+      </div>
+    </article>`
+  ).join('');
   $('#founderGrid').innerHTML = FOUNDERS.map(
     (f, i) => `<article class="founder" data-reveal style="--d:${(i % 2) * 0.08}s">
       <img src="${f.img}" alt="${esc(f.name)}" width="112" height="112" loading="lazy" />

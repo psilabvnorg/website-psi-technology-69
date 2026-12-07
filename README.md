@@ -1,7 +1,9 @@
 # PSI Technology — company website
 
-One-page bilingual (VI / EN) introduction site for PSI Technology
-(Công ty TNHH PSI LAB VN), built on Brand Identity v2.0.
+One-page bilingual (EN / VI, English by default) introduction site for PSI Technology
+(Công ty TNHH PSI LAB VN), built on Brand Identity v2.0. Company story, strategy,
+market, technology roadmap and business model follow the December 2026
+company deck.
 
 The background is a real-time 3D version of the Ψ symbol, extruded from the
 original brand SVG (`PSI-Brand-Identity-v2.0/01_Logo-chinh/SVG/psi-bieu-tuong-gradient.svg`,
@@ -23,7 +25,7 @@ npm run build      # static site in dist/ (+ dist/logo3d/psi-logo3d.js)
 
 | What | File |
 | --- | --- |
-| Copy (VI/EN), products, contact info | `src/content.js` |
+| Copy (EN/VI), products, contact info, pitch-deck data | `src/content.js` |
 | 3D logo + scroll poses (`POSES`) | `src/logo3d.js` |
 | Page structure | `index.html` |
 | Styles (brand tokens at the top) | `src/style.css` |
