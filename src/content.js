@@ -138,7 +138,7 @@ export const T = {
     'hero.title': 'Điện tử công suất cho năng lượng xanh & tương lai AI.',
     'hero.lead': 'Bộ sạc, bộ điều khiển động cơ, BMS và động cơ cho xe máy điện, do PSI thiết kế, làm chủ và sản xuất tại Đông Nam Á. Tiếp theo: nguồn cho phần cứng AI.',
     'hero.cta1': 'Khám phá công nghệ',
-    'hero.cta2': 'Dành cho nhà đầu tư',
+    'hero.cta2': 'Liên hệ PSI',
     'usp.1t': 'Singapore × Việt Nam',
     'usp.1d': 'Đội ngũ kỹ thuật và sản xuất tại Hà Nội và Singapore',
     'usp.2t': 'R&D tự chủ',
@@ -198,9 +198,9 @@ export const T = {
     'network.b3': 'PSI hỗ trợ lắp đặt sạc',
     'network.cta': 'Đăng ký hợp tác',
 
-    'contact.eyebrow': '11 · Liên hệ',
+    'contact.eyebrow': '10 · Liên hệ',
     'contact.title': 'Cùng xây dựng điện tử công suất Đông Nam Á.',
-    'contact.lead': 'Hãng xe cần bộ sạc, MCU, BMS hay động cơ? Nhà đầu tư muốn tìm hiểu vòng gọi vốn? Khách hàng cần xe hay trạm sạc? Đội ngũ PSI luôn sẵn sàng.',
+    'contact.lead': 'Hãng xe cần bộ sạc, MCU, BMS hay động cơ? Khách hàng cần xe hay trạm sạc? Đội ngũ PSI luôn sẵn sàng.',
     'contact.hotline': 'Hotline / Zalo',
     'contact.email': 'Email',
     'contact.messenger': 'Messenger',
@@ -214,7 +214,6 @@ export const T = {
     'footer.rights': 'Bảo lưu mọi quyền.',
     'nav.vision': 'Chiến lược',
     'nav.tech': 'Công nghệ',
-    'nav.investors': 'Nhà đầu tư',
     'vision.eyebrow': '01 · Tầm nhìn & chiến lược',
     'vision.title': 'Điện tử công suất, làm tại Đông Nam Á.',
     'vision.vk': 'Tầm nhìn',
@@ -245,7 +244,6 @@ export const T = {
     'proof.title': 'Bộ sạc đã sản xuất hàng loạt',
     'road.title': 'Lộ trình R&D: bộ sạc đã sản xuất, tiếp theo là ô tô',
     'road.comp': 'Linh kiện',
-    'road.note': '$273k trong vòng gọi vốn này dành cho các dự án R&D.',
     'model.eyebrow': '08 · Mô hình kinh doanh',
     'model.title': 'Hai động cơ tăng trưởng bổ trợ nhau.',
     'model.punch': 'Xe PSI chứng minh chất lượng linh kiện; linh kiện giúp giảm giá thành xe PSI.',
@@ -258,28 +256,6 @@ export const T = {
     'mfg.4': 'Chất lượng do PSI giám sát',
     'founders.eng': 'Trưởng nhóm kỹ thuật',
     'founders.fnd': 'Nhà sáng lập',
-    'inv.eyebrow': '10 · Nhà đầu tư',
-    'inv.title': 'Thị trường tỷ đô, vẫn đang nhập khẩu.',
-    'inv.upside': 'Chưa tính phần tăng thêm: xe nâng, xe golf, xe ba bánh chở hàng, robot và linh kiện ô tô 400/800 V.',
-    'fc.title': 'Doanh thu $37,5M vào năm 2031, dẫn dắt bởi linh kiện',
-    'fc.sub': 'Doanh thu theo kịch bản cơ sở, nghìn USD',
-    'fc.ebitda': 'EBITDA',
-    'fc.rev': 'Doanh thu',
-    'fc.year': 'Năm',
-    'fc.b1': 'EBITDA dương từ năm thứ hai',
-    'fc.b2': '500 → 7.000 xe mỗi năm; xe tay ga cao cấp từ 2028',
-    'fc.b3': '5k → 300k linh kiện mỗi năm, giá trung bình ~$75',
-    'fc.b4': 'Biên lợi nhuận gộp 20% (xe) / 28% (linh kiện)',
-    'fc.src': 'Kế hoạch PSI, tháng 12/2026. Kịch bản 2031: lạc quan $58,5M, thận trọng $18,3M.',
-    'ask.k': 'Vòng hạt giống',
-    'ask.for': 'cho 10% cổ phần',
-    'ask.val': 'Định giá sau vốn $6,96M',
-    'ask.site': '+ mặt bằng 1.000 m² cho văn phòng, phòng R&D và sản xuất thử',
-    'ask.ms': 'Mục tiêu 18 tháng',
-    'ask.msd': 'ECU và động cơ từ thông dọc trục cho xe máy điện vào sản xuất · ra mắt xe tay ga cao cấp · mẫu thử 400/800 V · bán 1.700 xe và 30 nghìn linh kiện',
-    'ask.uof': 'Sử dụng vốn',
-    'ask.split': 'Dự án R&D $273k (39%) · vốn lưu động, phát triển thị trường và hành chính $423k (61%)',
-    'ask.cta': 'Nhận hồ sơ gọi vốn',
   },
   en: {
     'meta.title': 'PSI Technology · Power electronics for green energy & the AI future',
@@ -297,7 +273,7 @@ export const T = {
     'hero.title': 'Power electronics for green energy & the AI future.',
     'hero.lead': 'Chargers, motor controllers, BMS and motors for electric motorcycles, designed, owned and built in Southeast Asia by PSI. Next: power for AI hardware.',
     'hero.cta1': 'Explore our technology',
-    'hero.cta2': 'For investors',
+    'hero.cta2': 'Talk to us',
     'usp.1t': 'Singapore × Vietnam',
     'usp.1d': 'An engineering and manufacturing team across Hanoi and Singapore',
     'usp.2t': 'R&D we own',
@@ -357,9 +333,9 @@ export const T = {
     'network.b3': 'Installation support from PSI',
     'network.cta': 'Become a partner',
 
-    'contact.eyebrow': '11 · Contact',
+    'contact.eyebrow': '10 · Contact',
     'contact.title': 'Let’s build Southeast Asia’s power electronics, together.',
-    'contact.lead': 'A bike maker looking for chargers, MCUs, BMS or motors? An investor interested in our seed round? A rider or shop after a vehicle or charging point? The PSI team is ready.',
+    'contact.lead': 'A bike maker looking for chargers, MCUs, BMS or motors? A rider or shop after a vehicle or charging point? The PSI team is ready.',
     'contact.hotline': 'Hotline / Zalo',
     'contact.email': 'Email',
     'contact.messenger': 'Messenger',
@@ -373,7 +349,6 @@ export const T = {
     'footer.rights': 'All rights reserved.',
     'nav.vision': 'Strategy',
     'nav.tech': 'Technology',
-    'nav.investors': 'Investors',
     'vision.eyebrow': '01 · Vision & strategy',
     'vision.title': 'Power electronics, made in Southeast Asia.',
     'vision.vk': 'Vision',
@@ -404,7 +379,6 @@ export const T = {
     'proof.title': 'Chargers in mass production',
     'road.title': 'R&D roadmap: chargers in mass production, cars next',
     'road.comp': 'Component',
-    'road.note': '$273k of this round goes to R&D projects.',
     'model.eyebrow': '08 · Business model',
     'model.title': 'Two engines that feed each other.',
     'model.punch': 'Our bikes prove the parts; the parts cut the cost of our bikes.',
@@ -417,28 +391,6 @@ export const T = {
     'mfg.4': 'Quality supervised by PSI',
     'founders.eng': 'Engineering leads',
     'founders.fnd': 'Founders',
-    'inv.eyebrow': '10 · Investors',
-    'inv.title': 'A billion-dollar market, still imported.',
-    'inv.upside': 'Not counted, upside: forklifts, golf carts, cargo 3-wheelers, robots and 400/800 V car components.',
-    'fc.title': 'Revenue of $37.5M by 2031, led by parts',
-    'fc.sub': 'Base-case revenue, US$ thousands',
-    'fc.ebitda': 'EBITDA',
-    'fc.rev': 'Revenue',
-    'fc.year': 'Year',
-    'fc.b1': 'EBITDA-positive from year two',
-    'fc.b2': '500 → 7,000 bikes a year; premium scooter from 2028',
-    'fc.b3': '5k → 300k parts a year at a ~$75 average price',
-    'fc.b4': '20% / 28% gross margin on bikes / parts',
-    'fc.src': 'PSI plan, December 2026. 2031 scenarios: upside $58.5M, downside $18.3M.',
-    'ask.k': 'Seed round',
-    'ask.for': 'for 10% equity',
-    'ask.val': '$6.96M post-money valuation',
-    'ask.site': '+ a 1,000 m² site for our office, R&D lab and pilot manufacturing',
-    'ask.ms': '18-month milestones',
-    'ask.msd': 'E-bike ECU and axial flux motor in production · premium scooter launched · 400/800 V prototypes · 1,700 bikes and 30k parts sold',
-    'ask.uof': 'Use of funds',
-    'ask.split': 'R&D projects $273k (39%) · working capital, go-to-market and admin $423k (61%)',
-    'ask.cta': 'Request the investor deck',
   },
 };
 
@@ -538,7 +490,7 @@ export const TESTIMONIALS = [
   },
 ];
 
-// ---------- Investor pitch deck (December 2026) ----------
+// ---------- Company deck (December 2026) ----------
 
 export const STRATEGY = [
   {
@@ -635,7 +587,6 @@ export const CASE_STUDY = {
     items: [
       { vi: 'Tự phát triển động cơ, bộ pin, BMS, bộ điều khiển và phần mềm', en: 'Develops motors, battery packs, BMS, controllers and software in-house' },
       { vi: 'Quãng đường tới 285 km trên mẫu Quantum nhờ công nghệ pin tự phát triển', en: 'Up to 285 km range on its Quantum model from in-house battery tech' },
-      { vi: 'Gọi vốn Series B 22 triệu USD để mở rộng sản xuất và R&D', en: 'Raised a US$22M Series B to scale manufacturing and R&D' },
     ],
   },
 };
@@ -724,27 +675,27 @@ export const ROADMAP = {
       name: { vi: 'Bộ sạc', en: 'Charger' },
       cells: [
         { state: 'done', t: { vi: 'Hoàn thành · đang sản xuất hàng loạt', en: 'Done · in mass production' }, d: { vi: '2 kW giá vốn $60; các bản 4, 7, 10 và 20 kW · tự đầu tư', en: '2 kW at $60 COGS; 4, 7, 10 and 20 kW versions · self-funded' } },
-        { state: 'todo', t: { vi: 'Kế hoạch · 12 tháng', en: 'To do · 12 months' }, d: { vi: 'Mục tiêu 12/2027 · $55k', en: 'Target Dec 2027 · $55k' } },
+        { state: 'todo', t: { vi: 'Kế hoạch · 12 tháng', en: 'To do · 12 months' }, d: { vi: 'Mục tiêu 12/2027', en: 'Target Dec 2027' } },
       ],
     },
     {
       name: { vi: 'ECU / bộ điều khiển động cơ', en: 'ECU / motor controller' },
       cells: [
-        { state: 'doing', t: { vi: 'Đang làm · 3 tháng', en: 'In progress · 3 months' }, d: { vi: 'Mục tiêu 03/2027 · $30k', en: 'Target Mar 2027 · $30k' } },
-        { state: 'todo', t: { vi: 'Kế hoạch · 12 tháng', en: 'To do · 12 months' }, d: { vi: 'Mục tiêu 12/2027 · $45k', en: 'Target Dec 2027 · $45k' } },
+        { state: 'doing', t: { vi: 'Đang làm · 3 tháng', en: 'In progress · 3 months' }, d: { vi: 'Mục tiêu 03/2027', en: 'Target Mar 2027' } },
+        { state: 'todo', t: { vi: 'Kế hoạch · 12 tháng', en: 'To do · 12 months' }, d: { vi: 'Mục tiêu 12/2027', en: 'Target Dec 2027' } },
       ],
     },
     {
       name: { vi: 'Động cơ từ thông dọc trục', en: 'Axial flux motor' },
       cells: [
-        { state: 'doing', t: { vi: 'Đang làm · 3 tháng', en: 'In progress · 3 months' }, d: { vi: 'Mục tiêu 03/2027 · $35k', en: 'Target Mar 2027 · $35k' } },
-        { state: 'todo', t: { vi: 'Kế hoạch · 12 tháng', en: 'To do · 12 months' }, d: { vi: 'Mục tiêu 12/2027 · $48k', en: 'Target Dec 2027 · $48k' } },
+        { state: 'doing', t: { vi: 'Đang làm · 3 tháng', en: 'In progress · 3 months' }, d: { vi: 'Mục tiêu 03/2027', en: 'Target Mar 2027' } },
+        { state: 'todo', t: { vi: 'Kế hoạch · 12 tháng', en: 'To do · 12 months' }, d: { vi: 'Mục tiêu 12/2027', en: 'Target Dec 2027' } },
       ],
     },
     {
       name: { vi: 'Xe', en: 'Vehicles' },
       cells: [
-        { state: 'done', t: { vi: 'Hoàn thành · xe chở hàng Inox', en: 'Done · stainless-steel cargo e-bike' }, d: { vi: 'Kế hoạch 6 tháng: xe tay ga cao cấp · 06/2027 · $60k', en: 'Next, 6 months: premium e-scooter · Jun 2027 · $60k' } },
+        { state: 'done', t: { vi: 'Hoàn thành · xe chở hàng Inox', en: 'Done · stainless-steel cargo e-bike' }, d: { vi: 'Kế hoạch 6 tháng: xe tay ga cao cấp · 06/2027', en: 'Next, 6 months: premium e-scooter · Jun 2027' } },
         { state: 'none', t: { vi: 'Ngoài phạm vi', en: 'Not in scope' }, d: '' },
       ],
     },
@@ -808,54 +759,6 @@ export const ADVANTAGES = [
       en: 'Regional cost base, faster service than overseas suppliers, aligned with Vietnam’s localisation push.',
     },
   },
-];
-
-export const MARKET_SIZE = [
-  {
-    k: 'TAM',
-    v: { vi: '~$4,6B', en: '~$4.6B' },
-    d: {
-      vi: '~14 triệu xe hai bánh bán ra mỗi năm ở Đông Nam Á × bộ linh kiện ~$330, khi thị trường điện hoá hoàn toàn',
-      en: '~14M two-wheelers sold a year in Southeast Asia × ~$330 power-electronics kit, once the market is fully electric',
-    },
-  },
-  {
-    k: 'SAM',
-    v: '~$330M',
-    d: {
-      vi: '~1 triệu xe hai bánh điện bán ra mỗi năm hiện nay × bộ $330, cộng linh kiện thay thế cho xe đang lưu hành',
-      en: '~1M electric two-wheelers sold a year today × $330 kit, plus replacement parts for bikes already on the road',
-    },
-  },
-  {
-    k: { vi: 'SOM 2031', en: 'SOM 2031' },
-    v: { vi: '$37,5M', en: '$37.5M' },
-    d: {
-      vi: 'Kịch bản cơ sở: 300 nghìn linh kiện ($22,5M) + 7.000 xe PSI ($15M); riêng linh kiện ~7% SAM hiện nay',
-      en: 'Base case: 300k parts ($22.5M) + 7,000 PSI bikes ($15M); parts alone are ~7% of today’s SAM',
-    },
-  },
-];
-
-// US$ thousands, base case (PSI plan, December 2026)
-export const FORECAST = [
-  { y: 2027, rev: 1125, ebitda: -113 },
-  { y: 2028, rev: 4575, ebitda: 406 },
-  { y: 2029, rev: 12000, ebitda: 1550 },
-  { y: 2030, rev: 24000, ebitda: 3560 },
-  { y: 2031, rev: 37500, ebitda: 5905 },
-];
-
-export const USE_OF_FUNDS = [
-  { l: { vi: 'Vốn lưu động: xe & linh kiện', en: 'Working capital: bikes & parts' }, v: 300 },
-  { l: { vi: 'Doanh nghiệp & hành chính', en: 'Corporate & admin' }, v: 103 },
-  { l: { vi: 'Xe tay ga cao cấp 400 km', en: 'Premium e-scooter, 400 km' }, v: 60 },
-  { l: { vi: 'Bộ sạc 400/800 V', en: '400/800 V charger' }, v: 55 },
-  { l: { vi: 'Động cơ từ thông dọc trục 400/800 V', en: '400/800 V axial flux motor' }, v: 48 },
-  { l: { vi: 'ECU 400/800 V', en: '400/800 V ECU' }, v: 45 },
-  { l: { vi: 'Động cơ từ thông dọc trục 48–96 V', en: '48–96 V axial flux motor' }, v: 35 },
-  { l: { vi: 'ECU 48–96 V', en: '48–96 V ECU' }, v: 30 },
-  { l: { vi: 'Phát triển thị trường', en: 'Go-to-market' }, v: 20 },
 ];
 
 export const ENGINEERS = [

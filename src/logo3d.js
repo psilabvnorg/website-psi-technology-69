@@ -33,7 +33,6 @@ export const POSES = {
   lines: { x: 0.0, y: 0.0, rx: 0.35, ry: 7.3, rz: -0.2, s: 2.3, spread: 1.4, lift: 0.8, glow: 0.35, o: 0.3 },
   model: { x: 0.5, y: 0.0, rx: 0.1, ry: 8.4, rz: 0.1, s: 1.5, spread: 0.9, lift: 0.4, glow: 0.4, o: 0.22 },
   about: { x: -0.55, y: 0.0, rx: -0.15, ry: 9.5, rz: 0.1, s: 1.3, spread: 0.7, lift: 0.35, glow: 0.45, o: 0.3 },
-  investors: { x: 0.55, y: 0.0, rx: 0.05, ry: 11.0, rz: -0.05, s: 1.4, spread: 0.4, lift: 0.2, glow: 0.6, o: 0.22 },
   contact: { x: 0.0, y: 0.0, rx: 0, ry: Math.PI * 4, rz: 0, s: 1.75, spread: 0, lift: 0, glow: 1, o: 0.42 },
 };
 const KEYS = ['x', 'y', 'rx', 'ry', 'rz', 's', 'spread', 'lift', 'glow', 'o'];

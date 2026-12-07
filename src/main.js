@@ -17,9 +17,6 @@ import {
   ROADMAP,
   ENGINES,
   ADVANTAGES,
-  MARKET_SIZE,
-  FORECAST,
-  USE_OF_FUNDS,
   ENGINEERS,
 } from './content.js';
 import { slideshowHTML, initSlideshows } from './slideshow.js';
@@ -166,15 +163,6 @@ function renderProducts() {
 }
 
 // ---------- pitch-deck sections ----------
-const usd = (k) => {
-  // US$ thousands -> "$1.1M" / "$406k" in the visitor's number style
-  const loc = lang === 'vi' ? 'vi-VN' : 'en-US';
-  const f = (n, d) => n.toLocaleString(loc, { minimumFractionDigits: d, maximumFractionDigits: d });
-  const a = Math.abs(k);
-  const s = a >= 1000 ? `$${f(a / 1000, a >= 10000 ? 1 : 2)}M` : `$${f(a, 0)}k`;
-  return k < 0 ? `−${s}` : s;
-};
-
 function renderDeck() {
   $('#strategyGrid').innerHTML = STRATEGY.map(
     (s, i) => `<article class="panel step" data-reveal style="--d:${i * 0.08}s">
@@ -263,33 +251,6 @@ function renderDeck() {
       <h4>${esc(L(a.t))}</h4>
       <p>${esc(L(a.d))}</p>
     </article>`
-  ).join('');
-
-  $('#tamGrid').innerHTML = MARKET_SIZE.map(
-    (m, i) => `<div class="tam-row" data-reveal style="--d:${i * 0.08}s; --w:${[100, 62, 34][i]}%">
-      <span class="tam-ring" aria-hidden="true"></span>
-      <div><span class="c-k">${esc(L(m.k))}</span><strong>${esc(L(m.v))}</strong><p>${esc(L(m.d))}</p></div>
-    </div>`
-  ).join('');
-
-  const max = Math.max(...FORECAST.map((f) => f.rev));
-  $('#fcBars').innerHTML =
-    FORECAST.map(
-      (f, i) => `<div class="bar" tabindex="0" style="--h:${((f.rev / max) * 100).toFixed(1)}%">
-        <span class="bar-tip" role="tooltip"><b>${f.y}</b>${esc(t('fc.rev'))} ${usd(f.rev)}<br />${esc(t('fc.ebitda'))} ${usd(f.ebitda)}</span>
-        ${i === 0 || i === FORECAST.length - 1 ? `<span class="bar-v">${usd(f.rev)}</span>` : ''}
-        <i></i>
-        <span class="bar-y">${f.y}</span>
-      </div>`
-    ).join('') +
-    `<table class="sr-only"><caption>${esc(t('fc.sub'))}</caption><tr><th>${esc(t('fc.year'))}</th><th>${esc(
-      t('fc.rev')
-    )}</th><th>${esc(t('fc.ebitda'))}</th></tr>${FORECAST.map(
-      (f) => `<tr><td>${f.y}</td><td>${usd(f.rev)}</td><td>${usd(f.ebitda)}</td></tr>`
-    ).join('')}</table>`;
-
-  $('#uofList').innerHTML = USE_OF_FUNDS.map(
-    (u) => `<li style="--w:${((u.v / USE_OF_FUNDS[0].v) * 100).toFixed(1)}%"><span>${esc(L(u.l))}</span><b>$${u.v}k</b><i aria-hidden="true"></i></li>`
   ).join('');
 
   observeReveals();
