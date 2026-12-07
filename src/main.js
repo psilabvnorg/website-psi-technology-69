@@ -41,6 +41,9 @@ const t = (k) => T[lang][k] ?? T.en[k] ?? k;
 const L = (b) => (typeof b === 'string' ? b : b[lang]);
 const vnd = (n) => `${n.toLocaleString('vi-VN')} ₫`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// collapsed detail text + its toggle
+const more = (html) => `<div class="x-more"><div>${html}</div></div>`;
+const plus = (cls = '') => `<button type="button" class="x-plus${cls}" aria-expanded="false" aria-label="${esc(t('ui.more'))}"><i></i></button>`;
 
 function applyLang() {
   document.documentElement.lang = lang;
@@ -48,6 +51,8 @@ function applyLang() {
   $('meta[name="description"]')?.setAttribute('content', t('meta.desc'));
   $$('[data-i18n]').forEach((el) => (el.textContent = t(el.dataset.i18n)));
   $$('[data-i18n-aria]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+  $$('[data-split]').forEach(splitWords);
+  $$('.x-block.open, .x-card.open').forEach((el) => setOpen(el, false));
   $$('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   renderLocs();
   renderDeck();
@@ -95,7 +100,6 @@ function renderLines() {
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LINE_ICON[id]}</svg>
         <span class="line-name">PSI ${l.name}</span>
         <span class="line-label">${esc(L(l.label))}</span>
-        <span class="line-desc">${esc(t('lines.' + id))}</span>
         <span class="line-count">${n} ${esc(n === 1 ? t('lines.count1') : t('lines.count'))} →</span>
       </button>`;
     })
@@ -138,15 +142,15 @@ function renderProducts() {
       const specs = p.specs
         .map((s) => `<div><dt>${esc(s.v)}${L(s.u) ? `<small>${esc(L(s.u))}</small>` : ''}</dt><dd>${esc(L(s.l))}</dd></div>`)
         .join('');
-      return `<article class="card" data-reveal style="--d:${(i % 3) * 0.08}s">
+      return `<article class="card x-card" data-reveal style="--d:${(i % 3) * 0.08}s">
         ${slideshowHTML(p.imgs, {
           alt: esc(L(p.alt)),
           tag: `${String(idx).padStart(2, '0')} · PSI ${LINES[p.line].name}`,
           labels: { prev: esc(t('slide.prev')), next: esc(t('slide.next')), go: esc(t('slide.go')) },
         })}
         <div class="card-body">
-          <h3>${esc(L(p.name))}</h3>
-          <p class="tagline">${esc(L(p.tagline))}</p>
+          <div class="card-h"><h3>${esc(L(p.name))}</h3>${plus(' inline light')}</div>
+          ${more(`<p class="tagline">${esc(L(p.tagline))}</p>`)}
           <dl class="specs">${specs}</dl>
           <div class="card-foot">
             <div class="price"><span>${esc(t('products.price'))}</span><strong>${p.price ? vnd(p.price) : esc(t('products.quote'))}</strong></div>
@@ -163,59 +167,59 @@ function renderProducts() {
 }
 
 // ---------- pitch-deck sections ----------
+const statHTML = (s, i) => `<div class="stat x-card x-whole" data-reveal style="--d:${i * 0.08}s">
+  <span class="stat-v" data-countup>${esc(L(s.v))}</span>
+  <span class="stat-s">${esc(L(s.s))}${plus(' inline')}</span>
+  ${more(`<p class="stat-d">${esc(L(s.d))}</p>`)}
+</div>`;
+
 function renderDeck() {
   $('#strategyGrid').innerHTML = STRATEGY.map(
-    (s, i) => `<article class="panel step" data-reveal style="--d:${i * 0.08}s">
-      <span class="step-n">${i + 1}</span>
+    (s, i) => `<article class="panel step x-card x-whole" data-reveal style="--d:${i * 0.08}s">
+      <span class="step-n">${i + 1}</span>${plus()}
       <h4>${esc(L(s.k))}</h4>
-      <p>${esc(L(s.d))}</p>
+      ${more(`<p>${esc(L(s.d))}</p>`)}
     </article>`
   ).join('');
 
   $('#marketStats').innerHTML = MARKET_STATS.map(
-    (s, i) => `<div class="stat" data-reveal style="--d:${i * 0.08}s">
-      <span class="stat-v">${esc(L(s.v))}</span>
-      <span class="stat-d">${esc(L(s.d))}</span>
-    </div>`
+    (s, i) => statHTML(s, i)
   ).join('');
 
   $('#problemGrid').innerHTML = PROBLEMS.map(
-    (p, i) => `<article class="panel" data-reveal style="--d:${(i % 2) * 0.08}s">
-      <h4>${esc(L(p.t))}</h4>
-      <p>${esc(L(p.d))}</p>
+    (p, i) => `<article class="panel x-card x-whole" data-reveal style="--d:${(i % 2) * 0.08}s">
+      ${plus()}<h4>${esc(L(p.t))}</h4>
+      ${more(`<p>${esc(L(p.d))}</p>`)}
     </article>`
   ).join('');
 
   $('#caseGrid').innerHTML = ['a', 'b']
     .map((k, i) => {
       const c = CASE_STUDY[k];
-      return `<article class="panel${k === 'b' ? ' panel-grad' : ''}" data-reveal style="--d:${i * 0.08}s">
-        <p class="c-k">${esc(L(c.k))}</p>
+      return `<article class="panel x-card x-whole${k === 'b' ? ' panel-grad' : ''}" data-reveal style="--d:${i * 0.08}s">
+        ${plus()}<p class="c-k">${esc(L(c.k))}</p>
         <h4>${esc(L(c.t))}</h4>
-        <ul class="dash">${c.items.map((x) => `<li>${esc(L(x))}</li>`).join('')}</ul>
+        ${more(`<ul class="dash">${c.items.map((x) => `<li>${esc(L(x))}</li>`).join('')}</ul>`)}
       </article>`;
     })
     .join('');
 
   $('#processList').innerHTML = PROCESS.map(
-    (p, i) => `<li><span class="proc-n">${String(i + 1).padStart(2, '0')}</span><b>${esc(L(p.t))}</b><span>${esc(L(p.d))}</span></li>`
+    (p, i) => `<li title="${esc(L(p.d))}"><span class="proc-n">${String(i + 1).padStart(2, '0')}</span><b>${esc(L(p.t))}</b></li>`
   ).join('');
 
   $('#compGrid').innerHTML = COMPONENTS.map(
-    (c, i) => `<article class="comp" data-reveal style="--d:${i * 0.08}s">
+    (c, i) => `<article class="comp x-card x-whole" data-reveal style="--d:${i * 0.08}s">
       <span class="comp-n">${String(i + 1).padStart(2, '0')}</span>
       <span class="badge ${c.status}">${esc(t(c.status === 'done' ? 'comp.done' : 'comp.dev'))}</span>
       <h4>${esc(L(c.name))}</h4>
-      <p>${esc(L(c.d))}</p>
-      <div class="comp-price"><span>${esc(t('comp.price'))}</span><strong>${c.price}</strong></div>
+      ${more(`<p>${esc(L(c.d))}</p>`)}
+      <div class="comp-price"><div><span>${esc(t('comp.price'))}</span><strong data-countup>${c.price}</strong></div>${plus(' inline')}</div>
     </article>`
   ).join('');
 
   $('#proofStats').innerHTML = PROOF.map(
-    (p, i) => `<div class="stat" data-reveal style="--d:${i * 0.08}s">
-      <span class="stat-v">${esc(L(p.v))}</span>
-      <span class="stat-d">${esc(L(p.d))}</span>
-    </div>`
+    (p, i) => statHTML(p, i)
   ).join('');
 
   const head = `<div class="rm-row rm-head"><div class="rm-name">${esc(t('road.comp'))}</div>${ROADMAP.cols
@@ -235,21 +239,21 @@ function renderDeck() {
   $('#roadmap').innerHTML = head + rows;
 
   $('#engineGrid').innerHTML = ENGINES.map(
-    (e, i) => `<article class="panel${i ? ' panel-grad' : ''}" data-reveal style="--d:${i * 0.08}s">
-      <p class="c-k">${esc(L(e.k))}</p>
+    (e, i) => `<article class="panel x-card x-whole${i ? ' panel-grad' : ''}" data-reveal style="--d:${i * 0.08}s">
+      ${plus()}<p class="c-k">${esc(L(e.k))}</p>
       <h4>${esc(L(e.t))}</h4>
-      <p>${esc(L(e.d))}</p>
+      ${more(`<p>${esc(L(e.d))}</p>`)}
       <div class="mini-stats">${e.stats
-        .map((s) => `<div><strong>${esc(s.v)}</strong><span>${esc(L(s.l))}</span></div>`)
+        .map((s) => `<div><strong data-countup>${esc(s.v)}</strong><span>${esc(L(s.l))}</span></div>`)
         .join('')}</div>
     </article>`
   ).join('');
 
   $('#advGrid').innerHTML = ADVANTAGES.map(
-    (a, i) => `<article class="panel" data-reveal style="--d:${(i % 2) * 0.08}s">
-      <p class="c-k">${esc(L(a.k))}</p>
+    (a, i) => `<article class="panel x-card x-whole" data-reveal style="--d:${(i % 2) * 0.08}s">
+      ${plus()}<p class="c-k">${esc(L(a.k))}</p>
       <h4>${esc(L(a.t))}</h4>
-      <p>${esc(L(a.d))}</p>
+      ${more(`<p>${esc(L(a.d))}</p>`)}
     </article>`
   ).join('');
 
@@ -259,22 +263,22 @@ function renderDeck() {
 // ---------- founders & testimonials ----------
 function renderFounders() {
   $('#engineerGrid').innerHTML = ENGINEERS.map(
-    (f, i) => `<article class="founder" data-reveal style="--d:${(i % 2) * 0.08}s">
+    (f, i) => `<article class="founder x-card x-whole" data-reveal style="--d:${(i % 2) * 0.08}s">
       <span class="f-mono" aria-hidden="true"><img src="brand/psi-bieu-tuong-gradient.svg" alt="" width="40" height="48" /></span>
       <div>
-        <h4>${esc(f.name)}</h4>
+        ${plus()}<h4>${esc(f.name)}</h4>
         <p class="f-role">${esc(L(f.role))}</p>
-        <p class="f-bio">${esc(L(f.bio))}</p>
+        ${more(`<p class="f-bio">${esc(L(f.bio))}</p>`)}
       </div>
     </article>`
   ).join('');
   $('#founderGrid').innerHTML = FOUNDERS.map(
-    (f, i) => `<article class="founder" data-reveal style="--d:${(i % 2) * 0.08}s">
+    (f, i) => `<article class="founder x-card x-whole" data-reveal style="--d:${(i % 2) * 0.08}s">
       <img src="${f.img}" alt="${esc(f.name)}" width="112" height="112" loading="lazy" />
       <div>
-        <h4>${esc(f.name)}</h4>
+        ${plus()}<h4>${esc(f.name)}</h4>
         <p class="f-role">${esc(L(f.role))}</p>
-        <p class="f-bio">${esc(L(f.bio))}</p>
+        ${more(`<p class="f-bio">${esc(L(f.bio))}</p>`)}
       </div>
     </article>`
   ).join('');
@@ -283,11 +287,11 @@ function renderFounders() {
 
 function renderTestimonials() {
   $('#testiGrid').innerHTML = TESTIMONIALS.map(
-    (q, i) => `<figure class="testi" data-reveal style="--d:${(i % 3) * 0.08}s">
+    (q, i) => `<figure class="testi x-card x-whole" data-reveal style="--d:${(i % 3) * 0.08}s">
       <img src="${q.img}" alt="" width="480" height="640" loading="lazy" />
       <div>
-        <blockquote>“${esc(L(q.quote))}”</blockquote>
-        <figcaption>${esc(L(q.who))}</figcaption>
+        ${plus()}<figcaption>${esc(L(q.who))}</figcaption>
+        ${more(`<blockquote>“${esc(L(q.quote))}”</blockquote>`)}
       </div>
     </figure>`
   ).join('');
@@ -301,6 +305,10 @@ const io = new IntersectionObserver(
       if (e.isIntersecting) {
         e.target.classList.add('in');
         io.unobserve(e.target);
+        if (!reduced) {
+          if (e.target.matches('.eyebrow')) scramble(e.target.querySelector('[data-i18n]') || e.target);
+          $$('[data-countup]', e.target).forEach(countUp);
+        }
       }
     }
   },
@@ -308,6 +316,72 @@ const io = new IntersectionObserver(
 );
 function observeReveals() {
   $$('[data-reveal]:not(.in)').forEach((el) => io.observe(el));
+}
+
+// ---------- show / hide details ----------
+function setOpen(host, open) {
+  host.classList.toggle('open', open);
+  $$('.x-plus, .x-btn', host)
+    .filter((b) => b.closest('.x-card, .x-block') === host)
+    .forEach((b) => {
+      b.setAttribute('aria-expanded', String(open));
+      if (b.classList.contains('x-plus')) b.setAttribute('aria-label', t(open ? 'ui.less' : 'ui.more'));
+    });
+}
+document.addEventListener('click', (e) => {
+  let host;
+  const btn = e.target.closest('.x-plus, .x-btn');
+  if (btn) host = btn.closest('.x-card, .x-block');
+  else {
+    const card = e.target.closest('.x-whole');
+    if (!card || e.target.closest('a, button, .x-more')) return;
+    host = card;
+  }
+  if (host) setOpen(host, !host.classList.contains('open'));
+});
+
+// ---------- title effects ----------
+// Wrap each word so titles rise in word by word (CSS does the motion).
+function splitWords(el) {
+  const words = el.textContent.trim().split(/\s+/);
+  el.setAttribute('aria-label', words.join(' '));
+  el.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true" style="--i:${i}">${esc(w)}</span>`).join(' ');
+}
+
+// Eyebrow labels decode from random glyphs into the real text.
+const GLYPHS = 'ΨABCDEFGHKMNPRSTVXZ0123456789#%/<>';
+function scramble(el) {
+  const final = el.textContent;
+  const start = performance.now();
+  const dur = 700;
+  const step = (now) => {
+    const k = Math.min(1, (now - start) / dur);
+    const n = Math.floor(final.length * k);
+    el.textContent =
+      final.slice(0, n) +
+      final
+        .slice(n)
+        .replace(/\S/g, () => GLYPHS[(Math.random() * GLYPHS.length) | 0]);
+    if (k < 1) requestAnimationFrame(step);
+    else el.textContent = final;
+  };
+  requestAnimationFrame(step);
+}
+
+// Numbers like "735k", "~90%", "$1,500" count up from zero.
+function countUp(el) {
+  const m = el.textContent.match(/^([~$]*)(\d[\d,]*)(\D*)$/);
+  if (!m) return;
+  const to = +m[2].replace(/,/g, '');
+  const fmt = (n) => (m[2].includes(',') ? n.toLocaleString('en-US') : String(n));
+  const start = performance.now();
+  const dur = 1300;
+  const step = (now) => {
+    const k = Math.min(1, (now - start) / dur);
+    el.textContent = m[1] + fmt(Math.round(to * (1 - Math.pow(1 - k, 3)))) + m[3];
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 
 // ---------- counters ----------

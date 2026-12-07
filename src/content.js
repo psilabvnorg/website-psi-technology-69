@@ -227,8 +227,8 @@ export const T = {
     'market.src': 'Nguồn: IEA qua VnExpress; VinFast qua Lao Động / VnExpress; CEO Segway-Ninebot qua Borneo Post; HĐND TP Hà Nội / Cổng TTĐT Chính phủ.',
     'problem.k': 'Vấn đề',
     'problem.v': '~90%',
-    'problem.t': 'linh kiện điện tử công suất cốt lõi trong xe máy điện Đông Nam Á phụ thuộc nhà cung cấp Trung Quốc — từ thiết kế phần cứng, firmware đến sản xuất.',
-    'problem.d': 'Ngay cả các hãng lớn nhất khu vực cũng mua bộ sạc, bộ điều khiển, BMS và động cơ BLDC theo cách này.',
+    'problem.t': 'linh kiện điện tử công suất cốt lõi của xe máy điện Đông Nam Á phụ thuộc nhà cung cấp Trung Quốc.',
+    'problem.d': 'Từ thiết kế phần cứng, firmware đến sản xuất. Ngay cả các hãng lớn nhất khu vực cũng mua bộ sạc, bộ điều khiển, BMS và động cơ BLDC theo cách này.',
     'problem.src': '~90% là đánh giá thị trường của PSI từ trao đổi với nhà cung cấp và hãng xe.',
     'case.k': 'Nghiên cứu điển hình',
     'case.title': 'Làm chủ công nghệ giúp thương hiệu đi trước.',
@@ -256,6 +256,10 @@ export const T = {
     'mfg.4': 'Chất lượng do PSI giám sát',
     'founders.eng': 'Trưởng nhóm kỹ thuật',
     'founders.fnd': 'Nhà sáng lập',
+    'ui.more': 'Xem chi tiết',
+    'ui.less': 'Thu gọn',
+    'vision.vh': 'Làm tại khu vực, cho khu vực',
+    'vision.mh': 'Phát triển nhanh, giá hợp lý, dễ cập nhật',
   },
   en: {
     'meta.title': 'PSI Technology · Power electronics for green energy & the AI future',
@@ -362,8 +366,8 @@ export const T = {
     'market.src': 'Sources: IEA via VnExpress; VinFast via Lao Dong / VnExpress; Segway-Ninebot CEO via Borneo Post; Hanoi People’s Council / Gov’t portal.',
     'problem.k': 'The problem',
     'problem.v': '~90%',
-    'problem.t': 'of the core power electronics in Southeast Asia’s e-motorbikes depend on Chinese suppliers — for hardware design, firmware and manufacturing.',
-    'problem.d': 'Even the region’s largest makers source their charger, motor controller, BMS and BLDC motor this way.',
+    'problem.t': 'of the core power electronics in Southeast Asia’s e-motorbikes rely on Chinese suppliers.',
+    'problem.d': 'For hardware design, firmware and manufacturing. Even the region’s largest makers source their charger, motor controller, BMS and BLDC motor this way.',
     'problem.src': '~90% is PSI’s market assessment from supplier and OEM conversations.',
     'case.k': 'Case study',
     'case.title': 'Owning the technology lets a brand out-innovate.',
@@ -391,6 +395,10 @@ export const T = {
     'mfg.4': 'Quality supervised by PSI',
     'founders.eng': 'Engineering leads',
     'founders.fnd': 'Founders',
+    'ui.more': 'Show details',
+    'ui.less': 'Hide details',
+    'vision.vh': 'Built in the region, for the region',
+    'vision.mh': 'Fast to develop, affordable, easy to update',
   },
 };
 
@@ -512,6 +520,7 @@ export const STRATEGY = [
 export const MARKET_STATS = [
   {
     v: '735k',
+    s: { vi: 'xe máy điện bán tại Việt Nam, 2025', en: 'e-motorbikes sold in Vietnam, 2025' },
     d: {
       vi: 'xe máy điện bán ra tại Việt Nam năm 2025, gấp hơn 2 lần 2024 — thị trường lớn nhất khu vực',
       en: 'e-motorbikes sold in Vietnam in 2025 — more than double 2024, the region’s largest market',
@@ -519,6 +528,7 @@ export const MARKET_STATS = [
   },
   {
     v: '406k',
+    s: { vi: 'xe VinFast bán ra năm 2025', en: 'sold by VinFast alone, 2025' },
     d: {
       vi: 'xe do riêng VinFast bán ra năm 2025, gần gấp 5 lần năm 2024',
       en: 'sold by VinFast alone in 2025, nearly 5× its 2024 volume',
@@ -526,6 +536,7 @@ export const MARKET_STATS = [
   },
   {
     v: '~5%',
+    s: { vi: 'tỷ lệ xe điện ở Đông Nam Á', en: 'electric share in Southeast Asia' },
     d: {
       vi: 'tỷ lệ xe điện trong doanh số xe hai bánh Đông Nam Á — phần lớn quá trình chuyển đổi còn ở phía trước',
       en: 'electric share of two-wheeler sales across Southeast Asia — most of the switch is still ahead',
@@ -533,6 +544,7 @@ export const MARKET_STATS = [
   },
   {
     v: { vi: '07/2026', en: 'Jul 2026' },
+    s: { vi: 'Hà Nội bắt đầu hạn chế xe xăng', en: 'Hanoi starts limiting petrol bikes' },
     d: {
       vi: 'Hà Nội bắt đầu hạn chế xe máy xăng trong Vành đai 1, mở rộng tới Vành đai 3 vào năm 2030',
       en: 'Hanoi began restricting petrol motorbikes inside Ring Road 1, widening to Ring Road 3 by 2030',
@@ -643,6 +655,7 @@ export const COMPONENTS = [
 export const PROOF = [
   {
     v: '2–20 kW',
+    s: { vi: 'bộ sạc 48–96 V', en: 'chargers, 48–96 V' },
     d: {
       vi: 'Dải 48–96 V cho xe máy điện, xe nâng, xe ba bánh chở hàng, xe golf và robot',
       en: '48–96 V range for e-bikes, forklifts, cargo 3-wheelers, golf carts and robots',
@@ -650,6 +663,7 @@ export const PROOF = [
   },
   {
     v: { vi: '$60 COGS', en: '$60 COGS' },
+    s: { vi: 'giá vốn mẫu 2 kW', en: 'cost for the 2 kW model' },
     d: {
       vi: 'giá vốn cho mẫu 2 kW, rẻ hơn sản phẩm tương đương của Trung Quốc',
       en: 'for the 2 kW model, cheaper than Chinese equivalents',
@@ -657,6 +671,7 @@ export const PROOF = [
   },
   {
     v: { vi: 'Made in VN', en: 'Made in VN' },
+    s: { vi: 'mạch & firmware của PSI', en: 'our own boards & firmware' },
     d: {
       vi: 'Thiết kế mạch và firmware của riêng PSI; đã bắt đầu sản xuất hàng loạt',
       en: 'Our own board design and firmware; mass manufacturing has started',
